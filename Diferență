@@ -1,0 +1,32 @@
+
+          ANALIZA COMPARATIVĂ A ALGORITMILOR: GRAF 8 VS. GRAF 9
+
+
+1. REZULTATE PENTRU GRAF 8 (Costuri Pozitive)
+În urma rulării pe Graful 8, am observat că atât Dijkstra, cât și Bellman-Ford
+returnează aceleași rezultate (drumul: 1 3 10 15, cost total: 22).
+Acest lucru confirmă faptul că ambele metode sunt eficiente atunci când toate
+muchiile au valori strict pozitive.
+
+2. REZULTATE PENTRU GRAF 9 (Prezența Costurilor Negative)
+La Graful 9, am introdus muchii cu cost negativ (ex: 5 -> 7 cost -2, 8 -> 10
+cost -3). În acest context, apar diferențele majore de execuție:
+
+* EFICACITATE: Bellman-Ford este algoritmul corect pentru acest caz. Deși
+  Dijkstra poate afișa un rezultat, acesta riscă să fie eronat deoarece
+  algoritmul nu este proiectat să gestioneze scăderi de cost după ce un nod
+  a fost deja procesat.
+
+* LOGICA DE FUNCȚIONARE:
+  - Dijkstra (Greedy): Alege mereu cel mai apropiat nod nevizitat și îl
+    marchează ca "finalizat". Nu poate reveni să scadă costul dacă descoperă
+    o "scurtătură" negativă mai târziu.
+  - Bellman-Ford (Relaxare): Parcurge toate muchiile de (V-1) ori. Această
+    repetare îi permite să recalculeze corect distanțele chiar și prin
+    segmente negative, garantând drumul minim absolut.
+
+3. CONCLUZIE FINALĂ
+
+Diferența majoră este că Bellman-Ford este mai versatil, gestionând corect
+ponderile negative, în timp ce Dijkstra este optimizat strict pentru grafuri
+cu costuri pozitive, unde oferă o viteză de procesare superioară.
